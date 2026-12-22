@@ -1,6 +1,6 @@
 // Объёмный мир: терраса с гаванью и анфилада из семи залов. Модуль сам строит всё из кода и вырезок img/*.webp.
 import * as T from 'three';
-import {props} from './props.js?v=3ba90fed';
+import {props} from './props.js?v=e9fa7da9';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -194,17 +194,20 @@ box(TR,5.4,.5,20,mm.lime(),6.4,-1.75,24,2);
 for(const x of[-10.8,-7.2,-3.7,3.7,7.2,10.8])column(TR,6.6,.42,x,10.4,mm.marble());box(TR,26,.55,1.3,mm.marble(),0,6.89,10.4,2);box(TR,26.4,.2,1.6,mm.marble(),0,7.27,10.4,2);
 for(let i=0;i<9;i++){}wallHole(TR,30,8.4,3.2,4.6,true,mm.lime(),.25,2.6);
 // маяк
-const P=new T.Group();P.position.set(-13,-2.3,96);TR.add(P);const lm=mm.lime();cyl(P,15,19,3,mm.concrete(),0,.6,0,14);add(P,new T.CylinderGeometry(4.7,6.2,19,4,1).rotateY(Math.PI/4),lm,0,11,0);box(P,8,.8,8,mm.marble(),0,20.8,0,2);cyl(P,2.8,3.4,11,lm,0,26.6,0,8);cyl(P,3.5,3.5,.6,mm.marble(),0,32.3,0,8);cyl(P,1.6,1.9,5.4,lm,0,35.2,0,20);cyl(P,1.5,1.5,2,mm.lit('#ffe3a6',2.2),0,38.8,0,16);add(P,new T.ConeGeometry(2.2,2.2,20),mm.wine(),0,40.9,0);for(let j=0;j<4;j++)for(let q=-1;q<2;q++)box(P,.7,1.3,.4,mm.lit('#ffcf87',.9),q*2.2,5+j*3.8,-5.15+j*.42-(.35-j*.02));glow(P,0,38.8,-1,20,'#ffcf87');AN.light=new T.Vector3(-13,21,96);
+const P=new T.Group();P.position.set(-13,-2.3,96);TR.add(P);const lm=mm.lime();cyl(P,15,19,3,mm.concrete(),0,.6,0,14);add(P,new T.CylinderGeometry(4.7,6.2,19,4,1).rotateY(Math.PI/4),lm,0,11,0);box(P,8,.8,8,mm.marble(),0,20.8,0,2);cyl(P,2.8,3.4,11,lm,0,26.6,0,8);cyl(P,3.5,3.5,.6,mm.marble(),0,32.3,0,8);cyl(P,1.6,1.9,5.4,lm,0,35.2,0,20);cyl(P,1.5,1.5,2,mm.lit('#ffe3a6',2.2),0,38.8,0,16);add(P,new T.ConeGeometry(2.2,2.2,20),mm.wine(),0,40.9,0);for(let j=0;j<4;j++)for(let q=-1;q<2;q++)box(P,.7,1.3,.4,mm.lit('#ffcf87',.9),q*2.2,5+j*3.8,-5.15+j*.42-(.35-j*.02));glow(P,0,38.8,-1,20,'#ffcf87');
 const bm=new T.Group();bm.position.y=38.8;P.add(bm);const bt=cv(8,256,(x,w,q)=>{const a=x.createLinearGradient(0,0,0,q);a.addColorStop(0,'rgba(255,214,150,.2)');a.addColorStop(1,'rgba(255,230,170,0)');x.fillStyle=a;x.fillRect(0,0,w,q)});for(const s of[0,Math.PI]){const q=new T.Mesh(new T.CylinderGeometry(.8,8,90,24,1,true).translate(0,-45,0).rotateZ(Math.PI/2),new T.MeshBasicMaterial({map:bt,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false}));q.rotation.y=s;bm.add(q)}seaT.push(t=>bm.rotation.y=.35+(still?0:t*.16));
 cut(TR,'moon',26,78,58,300,Math.PI,{glow:.9,m:{fog:false}});
 // корабль со свитками
 const B=new T.Group();B.position.set(15.4,-2.2,29);B.rotation.y=.22;B.scale.setScalar(.92);TR.add(B);const hs=new T.Shape();hs.moveTo(-6.4,2.1);hs.quadraticCurveTo(-5.6,-.5,-3.5,-.6);hs.lineTo(4,-.6);hs.quadraticCurveTo(6.4,-.2,7,3.4);hs.quadraticCurveTo(6.1,1.5,4.6,1.35);hs.lineTo(-4.6,1.35);hs.quadraticCurveTo(-5.8,1.4,-6.4,2.1);const hg=new T.ExtrudeGeometry(hs,{depth:1.6,bevelEnabled:true,bevelSize:.45,bevelThickness:.5,bevelSegments:6,curveSegments:20});hg.translate(0,0,-.8);{const u=hg.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getY(i)*.35,u.getX(i)*.12)}add(B,hg,std({map:tex('sw',()=>px(woodF('#8a5230','#4a2816'))),roughness:.7}),0,0,0);box(B,9.4,.14,2.7,mm.gold(),-.2,1.28,0);cyl(B,.09,.13,8.4,mm.oak(),0,5,0,12);{const y=cyl(B,.06,.06,6.2,mm.oak(),0,8.3,0,10);y.rotation.set(0,.35,Math.PI/2)}
-const sg=new T.PlaneGeometry(5.6,4.6,20,16),sp=sg.attributes.position;for(let i=0;i<sp.count;i++){const x=sp.getX(i)/2.8,y=sp.getY(i)/2.3;sp.setZ(i,(1-x*x)*(1-y*y*.7)*1.1)}sg.computeVertexNormals();const sm=std({color:'#fff',side:T.DoubleSide,roughness:.95});const im=new Image();im.onload=()=>{sm.map=cv(1024,840,(x,w,q)=>{x.fillStyle='#e7dcc5';x.fillRect(0,0,w,q);x.fillStyle='#8f162d';for(let i=0;i<8;i+=2)x.fillRect(i*w/8,0,w/8,q);x.beginPath();x.fillStyle='#e7dcc5';x.arc(w/2,q/2,235,0,7);x.fill();x.drawImage(im,w/2-200,q/2-200,400,400*im.height/im.width)});sm.needsUpdate=true};im.src='seal.png';const sl=add(B,sg,sm,.1,6,0);sl.rotation.y=.35+Math.PI;for(let i=0;i<9;i++)for(const s of[-1,1]){const o=cyl(B,.035,.05,4.2,mm.oak(),-3.6+i*.9,.35,s*2.6,6);o.rotation.x=s*1.05}seaT.push(t=>{B.position.y=-2.15+Math.sin(t*.8)*.09;B.rotation.x=Math.sin(t*.6)*.018});AN.ship=new T.Vector3(15.4,3,29);
+const sg=new T.PlaneGeometry(5.6,4.6,20,16),sp=sg.attributes.position;for(let i=0;i<sp.count;i++){const x=sp.getX(i)/2.8,y=sp.getY(i)/2.3;sp.setZ(i,(1-x*x)*(1-y*y*.7)*1.1)}sg.computeVertexNormals();const sm=std({color:'#fff',side:T.DoubleSide,roughness:.95});const im=new Image();im.onload=()=>{sm.map=cv(1024,840,(x,w,q)=>{x.fillStyle='#e7dcc5';x.fillRect(0,0,w,q);x.fillStyle='#8f162d';for(let i=0;i<8;i+=2)x.fillRect(i*w/8,0,w/8,q);x.beginPath();x.fillStyle='#e7dcc5';x.arc(w/2,q/2,235,0,7);x.fill();x.drawImage(im,w/2-200,q/2-200,400,400*im.height/im.width)});sm.needsUpdate=true};im.src='seal.png';const sl=add(B,sg,sm,.1,6,0);sl.rotation.y=.35+Math.PI;for(let i=0;i<9;i++)for(const s of[-1,1]){const o=cyl(B,.035,.05,4.2,mm.oak(),-3.6+i*.9,.35,s*2.6,6);o.rotation.x=s*1.05}seaT.push(t=>{B.position.y=-2.15+Math.sin(t*.8)*.09;B.rotation.x=Math.sin(t*.6)*.018});
 // причал: ящики и свитки
 for(const[x,z,s]of[[5.2,17.6,1],[6.3,18.3,.8],[5.4,19.6,.9],[7.6,17.2,.7]]){box(TR,s,s*.8,s,std({map:TEX.sw,roughness:.8}),x,-1.5+s*.4,z,1);for(let i=0;i<5;i++){const q=cyl(TR,.07,.07,.7,mm.paper(),x-.25*s+i*.12*s,-1.5+s*.9,z,10);q.rotation.z=(rnd()-.5)*.5}}
 // коллаж: гравированные волны и статуя
 for(const[z,y,sc,v,d]of[[15.4,-1.75,2.1,.35,1],[17.6,-1.85,2.7,-.28,-1]]){for(let i=-5;i<6;i++){const q=cut(TR,'waves',sc,i*3.05*sc/2*1.03,y,z,d>0?Math.PI:0,{});seaT.push((x0=>t=>{q.position.x=x0+Math.sin(t*v+i*.0)*.5;q.position.y=y+Math.sin(t*.9+z)*.07})(q.position.x))}}
-box(TR,1.2,.7,1.2,mm.marble(),-4.75,.35,8.9,1.4);cut(TR,'statue',2.9,-4.75,.7,8.9,Math.PI-.3);AN.statue=new T.Vector3(-4.75,1.6,8.9);
+const NK=new T.Group();NK.position.set(-4.75,0,8.9);TR.add(NK);box(NK,1.2,.7,1.2,mm.marble(),0,.35,0,1.4);cut(NK,'statue',2.9,0,.7,0,Math.PI-.3);
+// ярлык держится за предмет: точка касания и сторона, с которой он висит
+AN.statue={p:new T.Vector3(-4.75,3.66,8.9),up:1,g:NK};AN.ship={p:new T.Vector3(15.4,6.2,29),up:1,g:B};AN.light={p:new T.Vector3(-13,-2.2,96)};AN.ticket={p:new T.Vector3(1.35,.98,8.35)};
+
 cyl(TR,.34,.4,1,mm.marble(),1.35,.5,8.7,32);cyl(TR,.44,.44,.07,mm.gold(),1.35,1.03,8.7,40);const se=cut(TR,'seal',.62,1.35,1.07,8.8,Math.PI);se.rotation.set(.35,Math.PI,0);
 }
 // ---------- свет
@@ -244,14 +247,16 @@ const KM={KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'l',KeyD:'r',ArrowLef
 stage.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||cur<0||!KM[e.code])return;key[KM[e.code]]=1;e.preventDefault()});addEventListener('keyup',e=>{if(KM[e.code])key[KM[e.code]]=0});addEventListener('blur',()=>{for(const k in key)key[k]=0;walk=0;joy.f=joy.t=0});
 // кадры
 const spots=[...document.querySelectorAll('[data-spot]')],v3=new T.Vector3();
-function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?74:w/h<1.2?64:54;off=stage.classList.contains('sided')&&w>760?175:0;const oy=stage.classList.contains('sided')&&w<=760?h*.29:0;cam.setViewOffset(w,h,off,oy,w,h);cam.updateProjectionMatrix()}
-let off=0;
+function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?74:w/h<1.2?64:54;off=stage.classList.contains('sided')&&w>760?175:0;const oy=stage.classList.contains('sided')&&w<=760?h*.29:0;cam.setViewOffset(w,h,off,oy,w,h);cam.updateProjectionMatrix();if(heroP.offsetParent)heroB=heroP.offsetTop+heroP.offsetHeight;
+ // корабль и статуя сдвигаются по ширине экрана, чтобы их не закрывали Афина и Артемида
+ if(w>760)for(const[a,x0,lim]of[[AN.ship,15.4,x=>Math.max(x,315)],[AN.statue,-4.75,x=>Math.min(x,w-300)]]){const d=(a.p.z-HOME.z)*Math.cos(HOME.pitch)+(a.p.y-HOME.y)*Math.sin(HOME.pitch),k=d*Math.tan(cam.fov/114.6)*cam.aspect,x=lim((1-x0/k)/2*w);a.g.position.x=a.p.x=(1-2*x/w)*k}R.shadowMap.needsUpdate=true}
+let off=0,heroB=0;const heroP=stage.querySelector('.hero p');
 new ResizeObserver(size).observe(stage);
 let paused=false,seen=true,last=0;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(stage);
-function draw(){R.render(S,cam);const show=cur<0&&!path;stage.classList.toggle('out',show);if(show&&innerWidth>760)for(const s of spots){v3.copy(AN[s.dataset.spot]).project(cam);s.style.transform=`translate(-50%,-50%) translate(${cl((v3.x+1)/2*stage.clientWidth,innerWidth>1000?345:100,stage.clientWidth-(innerWidth>1000?330:110))}px,${cl((1-v3.y)/2*stage.clientHeight,90,stage.clientHeight-60)}px)`}}
+function draw(){R.render(S,cam);const show=cur<0&&!path;stage.classList.toggle('out',show);if(show&&innerWidth>760)for(const s of spots){const a=AN[s.dataset.spot],W=stage.clientWidth,h=s.offsetWidth/2+8;v3.copy(a.p).project(cam);const x=(v3.x+1)/2*W,y=Math.max((1-v3.y)/2*stage.clientHeight,a.up?heroB+s.offsetHeight+21:0),X=cl(x,h,W-h);s.classList.toggle('up',!!a.up);s.classList.toggle('off',Math.abs(X-x)>1);s.style.transform=`translate(-50%,${a.up?'-100%':'0'}) translate(${X.toFixed(1)}px,${(y+(a.up?-15:15)).toFixed(1)}px)`}}
 function loop(n){requestAnimationFrame(loop);if(paused||!seen||stage.hidden||document.hidden||document.querySelector('dialog[open]')){last=n;return}const dt=Math.min(.05,(n-last)/1000);last=n;step(dt,still?0:n/1000);draw()}
 await Promise.race([Promise.all(['600 40px "Playfair Display"','700 26px "Playfair Display"','500 19px Lora','700 22px "PT Mono"'].map(f=>document.fonts.load(f,'Ая'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
 size();light(-1);apply();
-AN.statue.y=4.3;AN.ticket=new T.Vector3(1.35,.75,8.7);AN.ship.y=1.2;AN.light.y=1;
+
 window.World={size,dbg:i=>HALLS[idx(i)],toHall:i=>toHall(idx(i)),toWho:k=>{const id=PEOPLE[k].solo||8,n=idx(id),h=HALLS[n];buildHall(n);const p=h.people[k],a=[];if(hallAt(st.z)!==n)a.push({x:0,y:1.72,z:h.z0-1.2});a.push({x:p.x,y:id===8?1.9:1.72,z:p.z});fly(a,p.yaw,id===8?.12:.02)},clank:k=>PR.nod(k),move:(f,t)=>{joy.f=f;joy.t=t},toBay,home,walk:v=>walk=v,frame:(t=0)=>{step(0,t);draw()},pause:v=>paused=v,st,info:()=>R.info.render};
 requestAnimationFrame(loop);dispatchEvent(new Event('world'));
