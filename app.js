@@ -99,7 +99,7 @@ function drawTray(){const T=$('tray');T.hidden=!dl;if(!dl)return;const a=inD(dl)
 $('cab').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;dl=dl===b.dataset.l?'':b.dataset.l;di=0;drawCab();drawTray();if(dl)$('tray').scrollIntoView({block:'nearest',behavior:'smooth'})};
 $('tray').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){di+=+b.dataset.s;drawTray()}const r=e.target.closest('[data-r]');if(r)location.hash='#room-'+r.dataset.r});$('tray').addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<18)return;e.preventDefault()},{passive:false});
 // карточка: на сервере приходит по одной, на странице claude.ai весь файл сразу
-async function getCard(id){if(cards[id])return cards[id];if(P)return cards[id]=await P.card(id);if(!full){const r=await fetch('data/cards.json');if(!r.ok)throw 0;cards=await r.json();full=true}return cards[id]}
+async function getCard(id){if(cards[id])return cards[id];if(P)return cards[id]=await P.card(id);if(!full){const r=await fetch('data/cards.json?v=3ba90fed');if(!r.ok)throw 0;cards=await r.json();full=true}return cards[id]}
 // готовые ответы: общие в ready.json, по книгам из карточки и из пакетов, которые готовит мастерская
 let READY={who:{},room:{}},PLANS=null;const PK={},aiOn=()=>P?!!P.me.ai:!!window.claude?.use;
 const asTR=(v,c)=>{const A=x=>Array.isArray(x)?x.map(String):[];return{p:String(v.p||c.p),g:String(v.g||c.a),k:A(v.k),s:A(v.s),w:A(v.w),cq:A(v.cq),qr:A(v.qr)}};
@@ -310,14 +310,14 @@ async function copyN(b){const id=cur,d=new Date().toDateString(),k=priv.m['x-day
 
 // ---------- запуск
 drawList();tour();piles();const boot=()=>store.init();
-const lkP=PORTAL.then(p=>{P=p;return fetch('data/links.json')}).then(r=>r.ok?r.json():links).then(l=>{links=l}).catch(()=>{}).then(()=>Promise.all([fetch('data/ready.json').then(r=>r.json()).then(v=>{READY=v}).catch(()=>{}),fetch('data/plans.json').then(r=>r.json()).then(v=>{PLANS=v}).catch(()=>{})]));
+const lkP=PORTAL.then(p=>{P=p;return fetch('data/links.json?v=3ba90fed')}).then(r=>r.ok?r.json():links).then(l=>{links=l}).catch(()=>{}).then(()=>Promise.all([fetch('data/ready.json?v=3ba90fed').then(r=>r.json()).then(v=>{READY=v}).catch(()=>{}),fetch('data/plans.json?v=3ba90fed').then(r=>r.json()).then(v=>{PLANS=v}).catch(()=>{})]));
 const CV={1966:['scales','#8f162d'],1978:['hands','#17394b'],1979:['sun','#2f5a46'],1992:['statue','#5a2036'],1995:['diana','#1f2f4f'],1999:['cloud','#b4472c']};
-lkP.then(()=>fetch('data/catalog.json')).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{cat=j.map(T);for(const w of cat){byId[w.id]=w;const c=ruC(w);w.hay=[w.t,w.au,w.y,ruT(w),c?c.t+' '+c.a:'',w.rooms.map(k=>RUQ[k]).join(' ')].join(' ').toLowerCase()}
+lkP.then(()=>fetch('data/catalog.json?v=3ba90fed')).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{cat=j.map(T);for(const w of cat){byId[w.id]=w;const c=ruC(w);w.hay=[w.t,w.au,w.y,ruT(w),c?c.t+' '+c.a:'',w.rooms.map(k=>RUQ[k]).join(' ')].join(' ').toLowerCase()}
  drawPin();drawCab();route();boot();fillStacks();
  $('covers').innerHTML=cat.filter(ruC).sort((a,b)=>a.y-b.y).map(w=>{const[a,c]=CV[w.y]||['statue','#17394b'];return`<button class="cover" lang="ru" data-w="${w.id}" style="--c:${c}"><i>${esc(ruC(w).a)}</i><b>${esc(ruC(w).t.split(':')[0])}</b><img src="img/${a}.webp" alt=""><u>${esc(w.y)}</u></button>`}).join('');
  const short=w=>ruC(w)?.t.split(':')[0]||(ruT(w)||w.t).split(/[:?]/)[0],onHall=n=>{if(n&&n!==era&&stage.classList.contains('halls')&&!room){era=n;hud();if(!$('side').hidden)side(true);history.replaceState(null,'','#zal-'+n);libs('rooms')}};onHall.go=jump;const onWho=k=>talk(k);onWho.art=artShow;
  window.ALX={ERAS,ROOMS,PEOPLE,ART,onWho,stage,canvas:$('gl'),tip:$('tip'),works:k=>inRoom(k).map(w=>({id:w.id,last:last(w.au),title:short(w),y:w.y})),info:i=>{const w=byId[i];return`${last(w.au)}, ${w.y}. ${ruC(w)?.t||ruT(w)||w.t}`},onPick:(i,e)=>open_(i,e),onTopic:k=>{location.hash==='#room-'+k?(room=k,side(true),W3.toBay(k)):location.hash='#room-'+k},onHall};
  addEventListener('world',()=>{W3=window.World;stage.classList.add('on');if(want){want(W3);want=null}});
- import('./world.js').catch(e=>{console.error(e);stage.classList.add('nogl')})
+ import('./world.js?v=3ba90fed').catch(e=>{console.error(e);stage.classList.add('nogl')})
 }).catch(()=>{route();$('found').textContent='Каталог не загрузился. Обновите страницу.'});
 }
