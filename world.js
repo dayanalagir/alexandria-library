@@ -1,6 +1,6 @@
 // Объёмный мир: терраса с гаванью и анфилада из семи залов. Модуль сам строит всё из кода и вырезок img/*.webp.
 import * as T from 'three';
-import {props} from './props.js?v=e9fa7da9';
+import {props} from './props.js?v=a64047a7';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
