@@ -1,12 +1,12 @@
 // Объёмный мир: терраса с гаванью и анфилада из семи залов. Модуль сам строит всё из кода и вырезок img/*.webp.
 import * as T from 'three';
-import {props} from './props.js?v=a45b24c6';
+import {props} from './props.js?v=4e7d83f4';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let still=!!window.ACC?.m;const lite=matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)<=900;
 const {ERAS,ROOMS,PEOPLE,ART,works,onPick,onTopic,onHall,onWho,stage,canvas,tip}=window.ALX;
 const R=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
-R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
+R.setPixelRatio(Math.min(devicePixelRatio,lite?1.4:1.75));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
 const S=new T.Scene(),cam=new T.PerspectiveCamera(55,1,.05,900);
 S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.4;S.fog=new T.Fog('#d59a7c',60,420);
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)],lerp=(a,b,t)=>a+(b-a)*t,cl=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -254,9 +254,9 @@ let off=0,heroB=0;const heroP=stage.querySelector('.hero p');
 new ResizeObserver(size).observe(stage);
 let paused=false,seen=true,last=0;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(stage);
 function draw(){R.render(S,cam);const show=cur<0&&!path;stage.classList.toggle('out',show);if(show&&innerWidth>760)for(const s of spots){const a=AN[s.dataset.spot],W=stage.clientWidth,h=s.offsetWidth/2+8;v3.copy(a.p).project(cam);const x=(v3.x+1)/2*W,y=Math.max((1-v3.y)/2*stage.clientHeight,a.up?heroB+s.offsetHeight+21:0),X=cl(x,h,W-h);s.classList.toggle('up',!!a.up);s.classList.toggle('off',Math.abs(X-x)>1);s.style.transform=`translate(-50%,${a.up?'-100%':'0'}) translate(${X.toFixed(1)}px,${(y+(a.up?-15:15)).toFixed(1)}px)`}}
-function loop(n){requestAnimationFrame(loop);if(paused||!seen||stage.hidden||document.hidden||document.querySelector('dialog[open]')){last=n;return}const dt=Math.min(.05,(n-last)/1000);last=n;step(dt,still?0:n/1000);draw()}
+function loop(n){requestAnimationFrame(loop);if(paused||!seen||stage.hidden||document.hidden||document.querySelector('dialog[open]')){last=n;return}if(lite&&n-last<30)return;const dt=Math.min(.05,(n-last)/1000);last=n;step(dt,still?0:n/1000);draw()}
 await Promise.race([Promise.all(['600 40px "Playfair Display"','700 26px "Playfair Display"','500 19px Lora','700 22px "PT Mono"'].map(f=>document.fonts.load(f,'Ая'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
 size();light(-1);apply();
 
-window.World={size,dbg:i=>HALLS[idx(i)],toHall:i=>toHall(idx(i)),toWho:k=>{const id=PEOPLE[k].solo||8,n=idx(id),h=HALLS[n];buildHall(n);const p=h.people[k],a=[];if(hallAt(st.z)!==n)a.push({x:0,y:1.72,z:h.z0-1.2});a.push({x:p.x,y:id===8?1.9:1.72,z:p.z});fly(a,p.yaw,id===8?.12:.02)},clank:k=>PR.nod(k),move:(f,t)=>{joy.f=f;joy.t=t},toBay,home,walk:v=>walk=v,frame:(t=0)=>{step(0,t);draw()},pause:v=>paused=v,st,info:()=>R.info.render};
+window.World={size,still:v=>still=v,dbg:i=>HALLS[idx(i)],toHall:i=>toHall(idx(i)),toWho:k=>{const id=PEOPLE[k].solo||8,n=idx(id),h=HALLS[n];buildHall(n);const p=h.people[k],a=[];if(hallAt(st.z)!==n)a.push({x:0,y:1.72,z:h.z0-1.2});a.push({x:p.x,y:id===8?1.9:1.72,z:p.z});fly(a,p.yaw,id===8?.12:.02)},clank:k=>PR.nod(k),move:(f,t)=>{joy.f=f;joy.t=t},toBay,home,walk:v=>walk=v,frame:(t=0)=>{step(0,t);draw()},pause:v=>paused=v,st,info:()=>R.info.render};
 requestAnimationFrame(loop);dispatchEvent(new Event('world'));
